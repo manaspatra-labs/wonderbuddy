@@ -1,225 +1,120 @@
-# WonderBuddy
+# WonderBuddy MVP
 
-**An AI-powered personalized learning companion for children aged 6–16.**
+Age-adaptive learning companion for ages 6–16, implemented as a modular monolith following the supplied **WonderBuddy PRD v1.2** and **AISEF Architecture Blueprint v1.0**.
 
-## 1. Project Overview
+## Included MVP scope
 
-WonderBuddy is designed to make learning interactive, engaging, and personalized. It adapts explanations, conversations, and quizzes to a child's age group, learning preferences, and selected subjects.
+- Mandatory age-group selection: 6–8, 9–12 and 13–16.
+- Configuration-driven subject/topic catalogue with age eligibility.
+- Learning preferences and layered, versioned prompt composition.
+- Subject/topic conversations with persisted messages and context.
+- Typed application DTOs for chat and quiz use cases.
+- Knowledge History: save, duplicate detection, browse/search, open and delete. Opening a record reads the database; it does not call the LLM.
+- Age-adaptive multiple-choice quizzes, hints and explanations.
+- Provider-neutral LLM port and Groq adapter.
+- SQLAlchemy persistence; SQLite for local run and PostgreSQL/Supabase via `DATABASE_URL`.
+- Lightweight safety checks and safe provider error handling.
+- Unit tests for catalogue, safety and repository behaviours.
 
-## 2. Key Features
+## Requirements
 
-- **Age-Based Learning:** Three age groups - Young Explorers (6-8), Curious Explorers (9-12), and Young Thinkers (13-16).
-- **AI Learning Companion:** Subject-based conversations with age-appropriate explanations.
-- **Personalization:** Customize explanation style, answer length, tone, examples, response format, and more.
-- **Knowledge History:** Save, search, retrieve, and delete previously learned question-and-answer records.
-- **Interactive Quizzes:** Age-adaptive multiple-choice questions, hints, and explanations.
-- **Conversation Management:** Maintain and manage learning conversations.
-- **Child Safety:** Apply age-appropriate content handling and safety considerations.
+- Python 3.11 or newer
+- A Groq API key for live AI chat and quiz generation. Catalogue, preferences, conversation browsing and saved local records can be tested without a key.
 
-## 3. MVP Technology Stack
+## Run on Windows (PowerShell)
 
-| Component             | Technology                |
-|---------------------  |-------------------------  |
-| Frontend / UI         | Streamlit                 |
-| Backend               | Python 3.11+              |
-| Database              | Supabase PostgreSQL       |
-| Database Connectivity | SQLAlchemy, psycopg       |
-| AI / LLM Provider     | Groq Cloud API            |
-| AI Orchestration      | LangChain                 |
-| Version Control       | Git and GitHub            |
-| Hosting               | Streamlit Community Cloud |
-| Dependencies          | pip and requirements.txt  |
-
-## 4. Project Structure
-
-```text
-
-wonderbuddy/
-│
-├── .streamlit/
-│   ├── config.toml
-│   └── secrets.toml
-│
-├── src/
-│   └── wonderbuddy/
-│       ├── __init__.py
-│       │
-│       ├── config/
-│       │   ├── __init__.py
-│       │   ├── settings.py
-│       │   └── subject_catalog.py
-│       │
-│       ├── core/
-│       │   ├── __init__.py
-│       │   ├── age_adaptation.py
-│       │   ├── prompt_builder.py
-│       │   └── safety.py
-│       │
-│       ├── services/
-│       │   ├── __init__.py
-│       │   ├── chat_service.py
-│       │   ├── quiz_service.py
-│       │   ├── knowledge_service.py
-│       │   └── conversation_service.py
-│       │
-│       ├── integrations/
-│       │   ├── __init__.py
-│       │   └── groq_client.py
-│       │
-│       ├── database/
-│       │   ├── __init__.py
-│       │   ├── connection.py
-│       │   ├── models.py
-│       │   └── repositories.py
-│       │
-│       └── ui/
-│           ├── __init__.py
-│           ├── age_selection.py
-│           ├── subject_selection.py
-│           ├── chat.py
-│           ├── quiz.py
-│           ├── knowledge_history.py
-│           └── settings.py
-│
-├── tests/
-│   ├── test_age_adaptation.py
-│   ├── test_subject_eligibility.py
-│   ├── test_knowledge_history.py
-│   └── test_conversation.py
-│
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── .env.example
-
-Important Notes
-1: __init__.py files: These help Python recognize the folders as packages.
-2: secrets.toml: Keep real API keys and passwords private. Never upload this file to GitHub.
-3: .env.example: Contains placeholder variable names, not real credentials.
-4: tests/: Contains automated tests to check that important features work correctly.
-
-**One important setup reminder: Make sure .streamlit/secrets.toml is included in your .gitignore so your private credentials are not pushed to GitHub.
-
-## 5. Local Development Setup
-
-### Prerequisites
-
-- Python 3.11 or later
-- Git
-- Visual Studio Code
-- GitHub account
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/wonderbuddy.git
+```powershell
+# 1. Extract ZIP and open the wonderbuddy folder in VS Code
 cd wonderbuddy
-```
 
-### Step 2: Create a Virtual Environment
+# 2. Create and activate virtual environment
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-```bash
-python -m venv .venv
-```
+# If PowerShell blocks activation, run this once for the current terminal:
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
 
-Activate it on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-On macOS or Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-
-```bash
+# 3. Install dependencies
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
 
-### Step 4: Configure Environment Secrets
+# 4. Create local configuration
+Copy-Item .env.example .env
+# Edit .env and add your GROQ_API_KEY. Leave DATABASE_URL blank for local SQLite.
 
-Configure the required credentials for:
-
-- Groq API
-- Supabase PostgreSQL
-
-For local development, use Streamlit secrets in:
-
-```text
-.streamlit/secrets.toml
-```
-
-Do not commit API keys, passwords, or other sensitive credentials to GitHub.
-
-### Step 5: Run the Application
-
-```bash
+# 5. Start the app
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal.
+Open the local URL Streamlit prints (normally http://localhost:8501).
 
-## 6. Git Workflow
-
-Add and commit your changes:
+## Run on macOS / Linux
 
 ```bash
-git add .
-git commit -m "Describe your changes"
-git push
+cd wonderbuddy
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+cp .env.example .env
+# Edit .env and set GROQ_API_KEY
+streamlit run app.py
 ```
 
-Create and switch to a new branch:
+## Run tests
 
 ```bash
-git checkout -b feature/your-feature
+pytest
 ```
 
-Switch back to the main branch:
+## Supabase PostgreSQL (optional hosted persistence)
 
-```bash
-git checkout main
+1. Create a Supabase project and obtain its PostgreSQL connection string.
+2. Use SQLAlchemy's psycopg URL form:
+   `postgresql+psycopg://USER:PASSWORD@HOST:5432/postgres`
+3. Set `DATABASE_URL` in `.env` locally or Streamlit Secrets when hosted.
+4. Ensure the database network settings allow the app host to connect.
+5. Restart the app. Apply the checked-in initial schema with `alembic upgrade head`. The app also calls SQLAlchemy `create_all` as a local first-run convenience; for a managed deployment, run migrations explicitly and keep schema changes under Alembic control.
+
+For Streamlit Community Cloud, configure `GROQ_API_KEY`, `GROQ_MODEL` and `DATABASE_URL` under App → Settings → Secrets. Never commit `.env` or `.streamlit/secrets.toml`.
+
+## Important implementation boundaries / known limitations
+
+- This is a development MVP, not a production or real-child pilot release.
+- Authentication, verified guardian authority, per-child identity, tenant isolation, parent/admin authorization and audited privileged actions are not implemented. The UI uses a fixed local demo owner (`local-demo`); do not expose this deployment to multiple families or store real children's records.
+- The safety module is a small deterministic first-pass guardrail plus prompt instructions. It is not a complete child-safety moderation system or substitute for human review.
+- Review Groq's current data handling, retention, training terms and processing region before sending any real child content.
+- Review hosting/data residency, consent, retention, deletion, backup/restore and incident response before pilot.
+- Age/topic eligibility and sample catalogue content are initial configuration examples. Have subject-matter reviewers approve actual age appropriateness.
+- Quiz response parsing expects the JSON contract described in the adapter; malformed model output produces a retry message.
+- Knowledge History is direct SQL retrieval, not RAG. No embeddings or vector database are present.
+- `Base.metadata.create_all` supports quick local startup; Alembic is configured as a dependency but migration scripts need to be authored and reviewed before production schema evolution.
+
+## Project layout
+
+```text
+wonderbuddy/
+├── app.py
+├── src/wonderbuddy/
+│   ├── domain/                 # Models, age rules, exceptions
+│   ├── application/            # Use cases, DTOs and prompt composition
+│   │   └── dto/                # Typed chat/quiz request and response contracts
+│   ├── ports/                  # Provider/repository contracts
+│   ├── adapters/               # Groq and SQLAlchemy implementations
+│   ├── safety/                 # Input/output checks
+│   ├── config/                 # Settings and catalogue loader
+│   └── bootstrap/              # Dependency wiring
+├── ui/                         # Streamlit presentation layer
+│   ├── app.py                  # UI composition root
+│   ├── pages/                  # Home, chat, quiz, history and preferences pages
+│   └── components/             # Shared header and UI helpers
+├── data/catalogues/            # Editable subject/topic eligibility
+├── migrations/                 # Alembic environment and initial schema revision
+├── alembic.ini
+├── tests/
+├── .streamlit/secrets.toml.example
+├── .env.example
+├── requirements.txt
+└── README.md
 ```
-
-Pull the latest changes:
-
-```bash
-git pull
-```
-
-## 7. Deployment
-
-WonderBuddy is intended to be deployed using **Streamlit Community Cloud**.
-
-Basic deployment steps:
-
-1. Push the project to GitHub.
-2. Open [Streamlit Community Cloud](https://share.streamlit.io/).
-3. Connect your GitHub account.
-4. Select the WonderBuddy repository.
-5. Set the main application file to `app.py`.
-6. Configure the required secrets in the deployment settings.
-7. Deploy the application.
-
-Use Supabase PostgreSQL for persistent hosted data storage rather than relying on local files.
-
-## 8. Important Development Considerations
-
-- Keep age-group rules and subject eligibility separate from the LLM provider.
-- Ensure explanations and quizzes are appropriate for the selected age group.
-- Keep Knowledge History separate from Conversation History.
-- Opening a saved Knowledge History record should retrieve the stored answer without calling the LLM again.
-- Preserve the original age group and personalization settings associated with saved records.
-- Protect children's privacy and apply appropriate safety measures.
-- Never upload secrets or credentials to GitHub.
-
-## 9. Project Status
-
-**Current Phase:** MVP Development
-
-The project will be developed incrementally, starting with the basic application structure and progressing toward AI integration, database connectivity, personalization, quizzes, and deployment.

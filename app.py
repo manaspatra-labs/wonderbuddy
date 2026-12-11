@@ -1,27 +1,13 @@
-import streamlit as st
+"""WonderBuddy Streamlit entry point. Run with: streamlit run app.py"""
+from pathlib import Path
+import sys
 
-# Page configuration
-st.set_page_config(
-    page_title="Wonderbuddy",
-    page_icon="🤖",
-    layout="wide"
-)
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
-# Application heading
-st.title("🤖 Welcome to Wonderbuddy")
+from wonderbuddy.ui.app import run
 
-st.subheader("Your intelligent digital companion")
-
-st.write(
-    "Welcome! Wonderbuddy is now running "
-    "on your local machine."
-)
-
-# User input
-name = st.text_input("Enter your name")
-
-if st.button("Get Started"):
-    if name:
-        st.success(f"Welcome to Wonderbuddy, {name}!")
-    else:
-        st.warning("You are taking too long....")
+if __name__ == "__main__":
+    run()

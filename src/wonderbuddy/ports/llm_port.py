@@ -1,0 +1,6 @@
+from typing import Protocol
+from wonderbuddy.domain.models.entities import ChatTurn
+
+class LLMPort(Protocol):
+    def generate(self, system_prompt: str, history: list[ChatTurn], user_message: str) -> str: ...
+    def generate_quiz(self, system_prompt: str, topic: str, question_count: int) -> str: ...
