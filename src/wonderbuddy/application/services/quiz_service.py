@@ -11,18 +11,20 @@ class QuizService:
         self.llm = llm
 
     def create_quiz(self, request: QuizRequest) -> QuizResponse:
-        if not 3 <= request.question_count <= 8:
-            raise ValueError("Quiz question count must be between 3 and 8.")
         profile = get_age_profile(request.age_id)
+        minimum, maximum = (1, 5) if request.age_id == "4-5" else (3, 8)
+        if not minimum <= request.question_count <= maximum:
+            raise ValueError(f"Quiz question count must be between {minimum} and {maximum} for this age group.")
         prompt = compose_prompt(profile, request.subject, request.topic, request.preferences) + "\n" + profile.quiz_guidance
-        raw = validate_output(self.llm.generate_quiz(prompt, request.topic["name"], request.question_count))
+        raw = validate_output(self.llm.generate_quiz(prompt, request.topic["name"], request.question_count), request.age_id)
         try:
             payload = json.loads(raw)
             questions = []
             for q in payload["questions"][:request.question_count]:
                 options = q["options"]
                 idx = int(q["correct_index"])
-                if len(options) < 2 or idx < 0 or idx >= len(options):
+                max_options = 3 if request.age_id == "4-5" else 8
+                if len(options) < 2 or len(options) > max_options or idx < 0 or idx >= len(options):
                     raise ValueError("Invalid quiz options")
                 questions.append(QuizQuestion(q["question"], options, idx,
                     q.get("hint", "Think about the topic."),

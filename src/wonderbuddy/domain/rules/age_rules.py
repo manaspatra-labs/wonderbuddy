@@ -1,6 +1,9 @@
 from wonderbuddy.domain.models.entities import AgeProfile
 
 AGE_PROFILES = {
+    "4-5": AgeProfile("4-5", "Little Discoverers", 4, 5, "early years",
+        "Use very short, concrete sentences and familiar everyday words. Explain one small idea at a time. Use playful examples involving toys, food, animals and daily routines. Ask one simple question at a time, offer two clear choices where useful, and encourage effort without pressure. Do not assume the learner can read independently; encourage a parent, guardian or educator to read along.",
+        "Use playful, low-pressure practice rather than formal tests. Use simple picture-friendly concepts, counting, matching, sorting and recognition. Keep questions concrete, use two or at most three short answer choices, provide gentle hints and praise effort. Avoid abstract reasoning and long quizzes."),
     "6-8": AgeProfile("6-8", "Young Explorers", 6, 8, "early primary",
         "Use very simple words, short sentences, concrete examples and a warm encouraging tone. Explain one idea at a time.",
         "Use familiar concepts and simple recall questions with clear choices."),

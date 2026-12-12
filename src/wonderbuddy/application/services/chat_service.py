@@ -10,12 +10,12 @@ class ChatService:
         self.llm, self.repositories = llm, repositories
 
     def reply(self, request: ChatRequest) -> ChatResponse:
-        validate_input(request.question)
+        validate_input(request.question, request.age_id)
         self.repositories.get_conversation(request.conversation_id, request.owner_id)
         rows = self.repositories.list_messages(request.conversation_id)
         history = [ChatTurn(role=m.role, content=m.content, created_at=m.created_at) for m in rows]
         prompt = compose_prompt(get_age_profile(request.age_id), request.subject, request.topic, request.preferences)
-        answer = validate_output(self.llm.generate(prompt, history, request.question))
+        answer = validate_output(self.llm.generate(prompt, history, request.question), request.age_id)
         self.repositories.add_message(request.conversation_id, "user", request.question)
         self.repositories.add_message(request.conversation_id, "assistant", answer,
                                       provider=getattr(self.llm, "provider_name", "groq"),

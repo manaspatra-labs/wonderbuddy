@@ -37,7 +37,11 @@ def render(container):
     st.markdown(f"#### Conversation: {topic['name']}")
     for msg in container.repositories.list_messages(cid):
         with st.chat_message(msg.role): st.markdown(msg.content)
-    prompt = st.chat_input("Ask WonderBuddy a question…")
+    is_early_learner = st.session_state.age_id == "4-5"
+    if is_early_learner:
+        st.info("A grown-up can read along and help you type your question.")
+        st.caption("Try a little question about animals, colours, counting or a story.")
+    prompt = st.chat_input("What would you like to discover?" if is_early_learner else "Ask WonderBuddy a question…")
     if prompt:
         if not require_llm(container): return
         try:

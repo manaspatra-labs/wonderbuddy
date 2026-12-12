@@ -1,4 +1,4 @@
-PROMPT_VERSION = "1.0"
+PROMPT_VERSION = "1.1"
 
 BASE_PROMPT = """You are WonderBuddy, a warm, patient learning companion for children and teenagers.
 Help the learner understand rather than simply memorize. Be accurate, kind and encouraging.
@@ -8,12 +8,21 @@ concerns, respond supportively and encourage the learner to tell a trusted adult
 Do not provide instructions for violence, dangerous substances, wrongdoing or other harmful activity.
 If uncertain, say so and suggest checking with a trusted adult or reliable learning source."""
 
+def _age_specific_instructions(age_profile) -> str:
+    """Load optional, version-controlled instructions for a specific age band."""
+    if age_profile.id != "4-5":
+        return ""
+    from pathlib import Path
+    template = Path(__file__).resolve().parent / "templates" / "age_4_5.md"
+    return template.read_text(encoding="utf-8") if template.exists() else age_profile.response_guidance
+
 def compose_prompt(age_profile, subject: dict, topic: dict, preferences) -> str:
     extra = ", ".join(preferences.additional_elements) if preferences.additional_elements else "none"
     return f"""{BASE_PROMPT}
 
 AGE PROFILE ({age_profile.label}, ages {age_profile.min_age}-{age_profile.max_age}):
 {age_profile.response_guidance}
+{_age_specific_instructions(age_profile)}
 SUBJECT: {subject['name']}
 SUBJECT GUIDANCE: Explain concepts in the context of {subject['name']}.
 TOPIC: {topic['name']}

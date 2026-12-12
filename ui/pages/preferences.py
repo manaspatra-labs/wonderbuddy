@@ -5,6 +5,8 @@ from wonderbuddy.ui.components.common import OWNER_ID, current_preferences
 def render(container):
     st.subheader("Learning Preferences")
     p = current_preferences(container)
+    if st.session_state.get("age_id") == "4-5":
+        st.info("For ages 4–5, WonderBuddy keeps explanations short and playful even when other preferences are selected. A parent or grown-up should manage these settings.")
     styles = ["Simple explanation","Storytelling","Step-by-step","Examples and analogies","Question and answer"]
     lengths = ["Short","Medium","Detailed"]
     personalities = ["Friendly and playful","Curious scientist","Patient teacher"]

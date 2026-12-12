@@ -1,42 +1,533 @@
 {
   "subjects": [
-    {"id":"world-knowledge","name":"World Knowledge","emoji":"🌍","description":"Explore places, people and cultures.","topics":[
-      {"id":"countries-capitals","name":"Countries and Capitals","description":"Discover countries and their capital cities.","age_groups":["6-8","9-12","13-16"],"suggestions":["What is the capital of Japan?","Tell me about countries in Africa."]},
-      {"id":"world-geography","name":"World Geography","description":"Explore continents, oceans, mountains and rivers.","age_groups":["6-8","9-12","13-16"],"suggestions":["What are the seven continents?"]},
-      {"id":"world-wonders","name":"World Wonders","description":"Learn about remarkable places around the world.","age_groups":["6-8","9-12","13-16"],"suggestions":["Why is the Great Wall famous?"]},
-      {"id":"international-cultures","name":"International Cultures","description":"Discover traditions and everyday life around the world.","age_groups":["9-12","13-16"],"suggestions":["What is a cultural tradition?"]}
-    ]},
-    {"id":"incredible-india","name":"Incredible India","emoji":"🇮🇳","description":"Discover India's history, geography and culture.","topics":[
-      {"id":"indian-history","name":"Indian History","description":"Explore important events and people in Indian history.","age_groups":["6-8","9-12","13-16"],"suggestions":["Tell me about the Indus Valley Civilization."]},
-      {"id":"indian-geography","name":"Indian Geography","description":"Learn about India's states, rivers and landscapes.","age_groups":["6-8","9-12","13-16"],"suggestions":["Which are the major rivers of India?"]},
-      {"id":"indian-civics","name":"Indian Civics and Politics","description":"Understand citizenship and how India is governed.","age_groups":["9-12","13-16"],"suggestions":["What does Parliament do?"]},
-      {"id":"indian-culture","name":"Indian Culture","description":"Explore festivals, art, food and languages.","age_groups":["6-8","9-12","13-16"],"suggestions":["Why do people celebrate different festivals?"]},
-      {"id":"freedom-struggle","name":"Indian Freedom Struggle","description":"Learn about India's journey to independence.","age_groups":["9-12","13-16"],"suggestions":["Who was Mahatma Gandhi?"]}
-    ]},
-    {"id":"science-tech","name":"Science and Technology","emoji":"🔬","description":"Understand science, computers and inventions.","topics":[
-      {"id":"general-science","name":"General Science","description":"Explore how the natural world works.","age_groups":["6-8","9-12","13-16"],"suggestions":["Why is the sky blue?"]},
-      {"id":"computers","name":"Computers","description":"Learn about computers and digital technology.","age_groups":["6-8","9-12","13-16"],"suggestions":["How does a computer work?"]},
-      {"id":"artificial-intelligence","name":"Artificial Intelligence","description":"Discover how machines can learn and help people.","age_groups":["9-12","13-16"],"suggestions":["What is artificial intelligence?"]},
-      {"id":"robotics","name":"Robotics","description":"Explore robots, sensors and automation.","age_groups":["9-12","13-16"],"suggestions":["How do robots sense things?"]},
-      {"id":"inventions","name":"Inventions and Discoveries","description":"Meet ideas that changed the world.","age_groups":["6-8","9-12","13-16"],"suggestions":["Who invented the telephone?"]}
-    ]},
-    {"id":"space","name":"Space and Astronomy","emoji":"🚀","description":"Travel through our solar system and beyond.","topics":[
-      {"id":"solar-system","name":"Solar System","description":"Explore the Sun and objects that orbit it.","age_groups":["6-8","9-12","13-16"],"suggestions":["What is the solar system?"]},
-      {"id":"planets","name":"Planets","description":"Discover the planets and their features.","age_groups":["6-8","9-12","13-16"],"suggestions":["Which planet has the biggest rings?"]},
-      {"id":"stars-galaxies","name":"Stars and Galaxies","description":"Learn about stars, galaxies and the universe.","age_groups":["9-12","13-16"],"suggestions":["What is a galaxy?"]},
-      {"id":"space-exploration","name":"Space Exploration","description":"Learn how humans explore space.","age_groups":["9-12","13-16"],"suggestions":["How do astronauts live in space?"]}
-    ]},
-    {"id":"ancient-world","name":"Ancient World","emoji":"🏛️","description":"Travel back to ancient civilizations and prehistoric Earth.","topics":[
-      {"id":"ancient-civilizations","name":"Ancient Civilizations","description":"Explore early cities and societies.","age_groups":["9-12","13-16"],"suggestions":["What was ancient Egypt known for?"]},
-      {"id":"ancient-kingdoms","name":"Ancient Kingdoms","description":"Discover kingdoms and empires of the past.","age_groups":["9-12","13-16"],"suggestions":["What was the Maurya Empire?"]},
-      {"id":"dinosaurs","name":"Dinosaurs","description":"Meet dinosaurs and learn how they lived.","age_groups":["6-8","9-12","13-16"],"suggestions":["What did dinosaurs eat?"]},
-      {"id":"prehistoric-earth","name":"Prehistoric Earth","description":"Explore Earth's ancient environments.","age_groups":["9-12","13-16"],"suggestions":["How did early humans live?"]}
-    ]},
-    {"id":"nature","name":"Nature and Living World","emoji":"🌱","description":"Discover animals, plants, ecosystems and the human body.","topics":[
-      {"id":"animal-kingdom","name":"Animal Kingdom","description":"Learn about animals and their habitats.","age_groups":["6-8","9-12","13-16"],"suggestions":["How do dolphins communicate?"]},
-      {"id":"plants-environment","name":"Plants and Environment","description":"Explore plants, ecosystems and conservation.","age_groups":["6-8","9-12","13-16"],"suggestions":["How do plants make food?"]},
-      {"id":"human-body","name":"Human Body","description":"Understand body systems and healthy habits.","age_groups":["6-8","9-12","13-16"],"suggestions":["Why do we need a heart?"]},
-      {"id":"wildlife","name":"Wildlife","description":"Discover wild species and conservation.","age_groups":["6-8","9-12","13-16"],"suggestions":["Why are forests important for wildlife?"]}
-    ]}
+    {
+      "id": "world-knowledge",
+      "name": "World Knowledge",
+      "emoji": "🌍",
+      "description": "Explore places, people and cultures.",
+      "topics": [
+        {
+          "id": "countries-capitals",
+          "name": "Countries and Capitals",
+          "description": "Discover countries and their capital cities.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What is the capital of Japan?",
+            "Tell me about countries in Africa."
+          ]
+        },
+        {
+          "id": "world-geography",
+          "name": "World Geography",
+          "description": "Explore continents, oceans, mountains and rivers.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What are the seven continents?"
+          ]
+        },
+        {
+          "id": "world-wonders",
+          "name": "World Wonders",
+          "description": "Learn about remarkable places around the world.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Why is the Great Wall famous?"
+          ]
+        },
+        {
+          "id": "international-cultures",
+          "name": "International Cultures",
+          "description": "Discover traditions and everyday life around the world.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What is a cultural tradition?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incredible-india",
+      "name": "Incredible India",
+      "emoji": "🇮🇳",
+      "description": "Discover India's history, geography and culture.",
+      "topics": [
+        {
+          "id": "indian-history",
+          "name": "Indian History",
+          "description": "Explore important events and people in Indian history.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Tell me about the Indus Valley Civilization."
+          ]
+        },
+        {
+          "id": "indian-geography",
+          "name": "Indian Geography",
+          "description": "Learn about India's states, rivers and landscapes.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Which are the major rivers of India?"
+          ]
+        },
+        {
+          "id": "indian-civics",
+          "name": "Indian Civics and Politics",
+          "description": "Understand citizenship and how India is governed.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What does Parliament do?"
+          ]
+        },
+        {
+          "id": "indian-culture",
+          "name": "Indian Culture",
+          "description": "Explore festivals, art, food and languages.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Why do people celebrate different festivals?"
+          ]
+        },
+        {
+          "id": "freedom-struggle",
+          "name": "Indian Freedom Struggle",
+          "description": "Learn about India's journey to independence.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Who was Mahatma Gandhi?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science-tech",
+      "name": "Science and Technology",
+      "emoji": "🔬",
+      "description": "Understand science, computers and inventions.",
+      "topics": [
+        {
+          "id": "general-science",
+          "name": "General Science",
+          "description": "Explore how the natural world works.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Why is the sky blue?"
+          ]
+        },
+        {
+          "id": "computers",
+          "name": "Computers",
+          "description": "Learn about computers and digital technology.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "How does a computer work?"
+          ]
+        },
+        {
+          "id": "artificial-intelligence",
+          "name": "Artificial Intelligence",
+          "description": "Discover how machines can learn and help people.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What is artificial intelligence?"
+          ]
+        },
+        {
+          "id": "robotics",
+          "name": "Robotics",
+          "description": "Explore robots, sensors and automation.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "How do robots sense things?"
+          ]
+        },
+        {
+          "id": "inventions",
+          "name": "Inventions and Discoveries",
+          "description": "Meet ideas that changed the world.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Who invented the telephone?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "name": "Space and Astronomy",
+      "emoji": "🚀",
+      "description": "Travel through our solar system and beyond.",
+      "topics": [
+        {
+          "id": "solar-system",
+          "name": "Solar System",
+          "description": "Explore the Sun and objects that orbit it.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What is the solar system?"
+          ]
+        },
+        {
+          "id": "planets",
+          "name": "Planets",
+          "description": "Discover the planets and their features.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Which planet has the biggest rings?"
+          ]
+        },
+        {
+          "id": "stars-galaxies",
+          "name": "Stars and Galaxies",
+          "description": "Learn about stars, galaxies and the universe.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What is a galaxy?"
+          ]
+        },
+        {
+          "id": "space-exploration",
+          "name": "Space Exploration",
+          "description": "Learn how humans explore space.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "How do astronauts live in space?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ancient-world",
+      "name": "Ancient World",
+      "emoji": "🏛️",
+      "description": "Travel back to ancient civilizations and prehistoric Earth.",
+      "topics": [
+        {
+          "id": "ancient-civilizations",
+          "name": "Ancient Civilizations",
+          "description": "Explore early cities and societies.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What was ancient Egypt known for?"
+          ]
+        },
+        {
+          "id": "ancient-kingdoms",
+          "name": "Ancient Kingdoms",
+          "description": "Discover kingdoms and empires of the past.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What was the Maurya Empire?"
+          ]
+        },
+        {
+          "id": "dinosaurs",
+          "name": "Dinosaurs",
+          "description": "Meet dinosaurs and learn how they lived.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "What did dinosaurs eat?"
+          ]
+        },
+        {
+          "id": "prehistoric-earth",
+          "name": "Prehistoric Earth",
+          "description": "Explore Earth's ancient environments.",
+          "age_groups": [
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "How did early humans live?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "Nature and Living World",
+      "emoji": "🌱",
+      "description": "Discover animals, plants, ecosystems and the human body.",
+      "topics": [
+        {
+          "id": "animal-kingdom",
+          "name": "Animal Kingdom",
+          "description": "Learn about animals and their habitats.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "How do dolphins communicate?"
+          ]
+        },
+        {
+          "id": "plants-environment",
+          "name": "Plants and Environment",
+          "description": "Explore plants, ecosystems and conservation.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "How do plants make food?"
+          ]
+        },
+        {
+          "id": "human-body",
+          "name": "Human Body",
+          "description": "Understand body systems and healthy habits.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Why do we need a heart?"
+          ]
+        },
+        {
+          "id": "wildlife",
+          "name": "Wildlife",
+          "description": "Discover wild species and conservation.",
+          "age_groups": [
+            "6-8",
+            "9-12",
+            "13-16"
+          ],
+          "suggestions": [
+            "Why are forests important for wildlife?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early-language",
+      "name": "Letters, Words and Stories",
+      "emoji": "🔤",
+      "description": "Play with sounds, letters, simple words and stories.",
+      "topics": [
+        {
+          "id": "alphabet-sounds",
+          "name": "Letters and Sounds",
+          "description": "Notice letters, their shapes and the sounds they can make.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "Can you find something that starts with the sound B?",
+            "What sound can you hear at the start of cat?"
+          ]
+        },
+        {
+          "id": "rhymes-stories",
+          "name": "Rhymes and Little Stories",
+          "description": "Enjoy simple rhymes, story sequences and familiar characters.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "What might happen next in this little story?",
+            "Can you think of a word that rhymes with sun?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early-maths",
+      "name": "Numbers, Shapes and Patterns",
+      "emoji": "🔢",
+      "description": "Explore early number skills through everyday objects and play.",
+      "topics": [
+        {
+          "id": "counting-numbers",
+          "name": "Counting 1 to 20",
+          "description": "Count familiar objects and recognise small numbers.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "Let us count five apples together.",
+            "Can you find three things around you?"
+          ]
+        },
+        {
+          "id": "shapes-colours",
+          "name": "Shapes and Colours",
+          "description": "Recognise common shapes and colours in the world around us.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "Which shape looks like a wheel?",
+            "Can you name something yellow?"
+          ]
+        },
+        {
+          "id": "sorting-patterns",
+          "name": "Sorting and Patterns",
+          "description": "Group objects by simple features and continue easy patterns.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "Which things are round?",
+            "What comes next: red, blue, red, blue?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early-world",
+      "name": "Animals, Nature and Everyday Life",
+      "emoji": "🌱",
+      "description": "Discover familiar animals, plants, people and the world nearby.",
+      "topics": [
+        {
+          "id": "animals-homes",
+          "name": "Animals and Their Homes",
+          "description": "Meet familiar animals and learn about the places they live.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "Where does a bird make its nest?",
+            "Which animal says moo?"
+          ]
+        },
+        {
+          "id": "plants-weather",
+          "name": "Plants and Weather",
+          "description": "Notice plants, sunlight, rain and changes in the weather.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "What does a plant need to grow?",
+            "What can we use on a rainy day?"
+          ]
+        },
+        {
+          "id": "my-body-feelings",
+          "name": "My Body and Feelings",
+          "description": "Learn simple names for body parts and recognise everyday feelings.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "What helps us hear sounds?",
+            "What can you do when you feel sad?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creative-play",
+      "name": "Creative Play and Discovery",
+      "emoji": "🎨",
+      "description": "Explore imagination, music, movement and simple creative activities.",
+      "topics": [
+        {
+          "id": "music-rhythm",
+          "name": "Music and Rhythm",
+          "description": "Explore sounds, patterns, rhythm and movement.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "Can you make a slow tapping rhythm?",
+            "What sounds can you hear around you?"
+          ]
+        },
+        {
+          "id": "imagination-drawing",
+          "name": "Drawing and Imagination",
+          "description": "Use simple ideas to imagine, describe and create.",
+          "age_groups": [
+            "4-5"
+          ],
+          "suggestions": [
+            "If you could draw a friendly dragon, what colour would it be?",
+            "What could you build with blocks?"
+          ]
+        }
+      ]
+    }
   ]
 }

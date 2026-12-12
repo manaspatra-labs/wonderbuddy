@@ -12,7 +12,12 @@ def render(container):
     subject = subjects[st.selectbox("Subject", list(subjects), key="quiz_subject")]
     topics = {t["name"]: t for t in subject["topics"]}
     topic = topics[st.selectbox("Topic", list(topics), key="quiz_topic")]
-    count = st.slider("Number of questions", 3, 8, 5)
+    is_early_learner = st.session_state.age_id == "4-5"
+    if is_early_learner:
+        st.caption("A short, playful practice activity. A grown-up can read the questions aloud.")
+        count = st.slider("Number of little questions", 1, 5, 3)
+    else:
+        count = st.slider("Number of questions", 3, 8, 5)
     if st.button("Generate quiz", type="primary"):
         if not require_llm(container): return
         try:
@@ -44,4 +49,7 @@ def render(container):
             correct = chosen == question.options[question.correct_index]
             score += int(correct)
             st.write(f"**Question {i+1}:** {'Correct!' if correct else 'Not quite.'} {question.explanation}")
-        st.success(f"You scored {score} out of {len(quiz.questions)}. Great effort!")
+        if st.session_state.age_id == "4-5":
+            st.success("Lovely effort! Learning is all about trying and discovering.")
+        else:
+            st.success(f"You scored {score} out of {len(quiz.questions)}. Great effort!")
