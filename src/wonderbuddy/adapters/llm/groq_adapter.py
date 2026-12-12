@@ -35,13 +35,18 @@ class GroqAdapter:
         messages.append({"role":"user","content":user_message})
         return self._complete(messages)
 
-    def generate_quiz(self, system_prompt, topic, question_count):
+    def generate_quiz(self, system_prompt, topic, question_count, max_options=4):
+        # Keep the provider's output contract aligned with the age-specific validator.
+        max_options = max(2, min(int(max_options), 4))
+        option_labels = ["A", "B", "C", "D"][:max_options]
         instructions = (
             f"Create exactly {question_count} multiple-choice questions about: {topic}. "
+            f"Each question must have exactly {max_options} answer choices. "
             "Return ONLY valid JSON with shape: "
-            '{"title":"...","questions":[{"question":"...","options":["A","B","C","D"],'
-            '"correct_index":0,"hint":"...","explanation":"..."}]}. '
-            "correct_index must be an integer from 0 to 3. Do not use markdown fences."
+            f'{{"title":"...","questions":[{{"question":"...","options":{json.dumps(option_labels)},'
+            f'"correct_index":0,"hint":"...","explanation":"..."}}]}}. '
+            f"correct_index must be an integer from 0 to {max_options - 1}. "
+            "Do not include markdown fences or text outside the JSON."
         )
         return self._complete([
             {"role":"system","content":system_prompt},

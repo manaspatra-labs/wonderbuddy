@@ -35,7 +35,7 @@ class FakeQuizLLM:
     model = "fake-quiz-model"
     provider_name = "fake"
 
-    def generate_quiz(self, system_prompt, topic, question_count):
+    def generate_quiz(self, system_prompt, topic, question_count, max_options=4):
         return json.dumps({"title": "Space Quiz", "questions": [
             {"question": "Which is a star?", "options": ["Sun", "Moon", "Earth"],
              "correct_index": 0, "hint": "It gives us light.", "explanation": "The Sun is a star."}
