@@ -3,7 +3,7 @@ import streamlit as st
 from wonderbuddy.config.catalogue import eligible_catalogue
 from wonderbuddy.application.dto.quiz import QuizRequest
 from wonderbuddy.domain.exceptions import ProviderError
-from wonderbuddy.ui.components.common import current_preferences, require_age, require_llm
+from wonderbuddy.ui.components.common import OWNER_ID, current_preferences, require_age, require_llm
 
 def render(container):
     if not require_age(): return
@@ -26,6 +26,7 @@ def render(container):
             st.session_state.quiz = response.quiz
             st.session_state.quiz_answers = {}
             st.session_state.quiz_checked = False
+            st.session_state.quiz_attempt_saved = False
             st.rerun()
         except (ProviderError, ValueError) as exc: st.error(str(exc))
         except Exception as exc:
@@ -53,3 +54,22 @@ def render(container):
             st.success("Lovely effort! Learning is all about trying and discovering.")
         else:
             st.success(f"You scored {score} out of {len(quiz.questions)}. Great effort!")
+        if not st.session_state.get("quiz_attempt_saved"):
+            try:
+                container.learning.save_quiz_attempt(OWNER_ID, st.session_state.age_id,
+                    getattr(current_preferences(container), "response_language", "English"),
+                    subject["name"], topic["name"], score, len(quiz.questions),
+                    {"questions": [{"question": q.question, "selected": st.session_state.quiz_answers.get(i),
+                                    "correct": st.session_state.quiz_answers.get(i) == q.options[q.correct_index],
+                                    "explanation": q.explanation} for i, q in enumerate(quiz.questions)]})
+                st.session_state.quiz_attempt_saved = True
+            except Exception as exc: st.warning(f"Quiz result could not be saved: {exc}")
+        st.markdown("#### Save a tricky question")
+        for i, question in enumerate(quiz.questions):
+            chosen = st.session_state.quiz_answers.get(i)
+            if chosen != question.options[question.correct_index]:
+                if st.button(f"Save question {i+1} to Mistake Notebook", key=f"mistake_{i}"):
+                    container.learning.save_mistake(OWNER_ID, st.session_state.age_id,
+                        getattr(current_preferences(container), "response_language", "English"),
+                        subject["name"], topic["name"], question.question, chosen or "Not answered", question.explanation)
+                    st.success("Saved. You can revisit it in My Learning.")

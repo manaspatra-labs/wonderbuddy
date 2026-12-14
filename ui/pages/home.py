@@ -17,4 +17,4 @@ def render():
                 st.write(" · ".join(t["name"] for t in subject["topics"]))
     st.markdown("### What you can do")
     c1,c2,c3 = st.columns(3)
-    c1.metric("Age groups", "3"); c2.metric("Learning areas", "6"); c3.metric("Core modes", "Chat + Quiz")
+    c1.metric("Age groups", "4"); c2.metric("Learning areas", "6"); c3.metric("Core modes", "Chat + Quiz")

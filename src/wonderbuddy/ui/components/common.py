@@ -7,7 +7,7 @@ OWNER_ID = "local-demo"  # Development-only identity; replace with authenticated
 def current_preferences(container):
     p = container.repositories.get_preferences(OWNER_ID)
     return LearningPreferences(p.explanation_style, p.answer_length, p.personality,
-                               p.response_format, tuple(p.additional_elements or []))
+                               p.response_format, tuple(p.additional_elements or []), getattr(p, "response_language", "English"))
 
 def require_age():
     if not st.session_state.get("age_id"):

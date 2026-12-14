@@ -6,6 +6,7 @@ from wonderbuddy.application.services.chat_service import ChatService
 from wonderbuddy.application.services.quiz_service import QuizService
 from wonderbuddy.application.services.knowledge_service import KnowledgeService
 from wonderbuddy.application.services.conversation_service import ConversationService
+from wonderbuddy.application.services.learning_service import LearningService
 
 class Container:
     def __init__(self, settings=None, engine=None, llm=None):
@@ -21,3 +22,4 @@ class Container:
         self.quiz = QuizService(self.llm) if self.llm else None
         self.knowledge = KnowledgeService(self.repositories)
         self.conversations = ConversationService(self.repositories)
+        self.learning = LearningService(self.llm, self.repositories)

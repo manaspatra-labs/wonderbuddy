@@ -13,5 +13,6 @@ class ConversationService:
                 "answer_length": preferences.answer_length,
                 "personality": preferences.personality,
                 "response_format": preferences.response_format,
-                "additional_elements": list(preferences.additional_elements)
+                "additional_elements": list(preferences.additional_elements),
+                "response_language": preferences.response_language
             }, provider="groq", model="")

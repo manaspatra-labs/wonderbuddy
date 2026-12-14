@@ -3,7 +3,7 @@ import streamlit as st
 from wonderbuddy.bootstrap.container import Container
 from wonderbuddy.domain.rules.age_rules import AGE_PROFILES
 from wonderbuddy.ui.components.header import render_header
-from wonderbuddy.ui.pages import home, learn_chat, quizzes, knowledge_history, preferences, conversation_history
+from wonderbuddy.ui.pages import home, learn_chat, quizzes, knowledge_history, preferences, conversation_history, my_learning
 
 @st.cache_resource
 def get_container():
@@ -18,7 +18,7 @@ def run():
         st.exception(exc)
         st.stop()
     defaults = {"age_id":None,"conversation_id":None,"latest_question":None,"latest_answer":None,
-                "latest_meta":None,"quiz":None,"quiz_answers":{},"quiz_checked":False}
+                "latest_meta":None,"quiz":None,"quiz_answers":{},"quiz_checked":False,"quiz_attempt_saved":False}
     for key, value in defaults.items():
         if key not in st.session_state: st.session_state[key] = value
     st.sidebar.title("🌟 WonderBuddy")
@@ -35,13 +35,22 @@ def run():
         st.session_state.quiz = None
         st.session_state.quiz_answers = {}
         st.session_state.quiz_checked = False
-    page = st.sidebar.radio("Explore", ["Home","Learn & Chat","Quizzes","Knowledge History","Preferences","Conversation History"])
+        st.session_state.quiz_attempt_saved = False
+    page = st.sidebar.radio("Explore", ["Home", "Explore & Learn", "My Learning", "Parent & Settings"])
     st.sidebar.divider()
-    st.sidebar.caption("MVP demo mode by Manas Patra· Local shared profile")
-    st.sidebar.caption("This App is in testing stage and works only via Network 'VIRUS', in Flat-B406, Mahaveer Amaze")
+    st.sidebar.caption("MVP demo mode · Local shared profile")
     st.sidebar.caption("Not approved for real-child pilot; parent identity and access controls are not yet implemented.")
     render_header()
-    renderers = {"Home":lambda:home.render(), "Learn & Chat":lambda:learn_chat.render(container),
-        "Quizzes":lambda:quizzes.render(container), "Knowledge History":lambda:knowledge_history.render(container),
-        "Preferences":lambda:preferences.render(container), "Conversation History":lambda:conversation_history.render(container)}
-    renderers[page]()
+    if page == "Home":
+        home.render()
+    elif page == "Explore & Learn":
+        chat_tab, quiz_tab = st.tabs(["Learn & Chat", "Quick Quiz"])
+        with chat_tab: learn_chat.render(container)
+        with quiz_tab: quizzes.render(container)
+    elif page == "My Learning":
+        mistakes_tab, library_tab, conversations_tab = st.tabs(["My Learning", "Knowledge History", "Conversations"])
+        with mistakes_tab: my_learning.render(container)
+        with library_tab: knowledge_history.render(container)
+        with conversations_tab: conversation_history.render(container)
+    else:
+        preferences.render(container)

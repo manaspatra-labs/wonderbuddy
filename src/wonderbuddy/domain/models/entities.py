@@ -19,6 +19,7 @@ class LearningPreferences:
     personality: str = "Patient teacher"
     response_format: str = "Paragraphs"
     additional_elements: tuple[str, ...] = ()
+    response_language: str = "English"
 
 @dataclass
 class ChatTurn:

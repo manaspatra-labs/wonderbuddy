@@ -1,16 +1,21 @@
 # WonderBuddy MVP
 
-Age-adaptive learning companion for ages 6–16, implemented as a modular monolith following the supplied **WonderBuddy PRD v1.2** and **AISEF Architecture Blueprint v1.0**.
+Age-adaptive learning companion for ages 6–16, implemented as a modular monolith aligned to **WonderBuddy PRD v2.0** and the updated AISEF architecture baseline.
 
 ## Included MVP scope
 
-- Mandatory age-group selection: 6–8, 9–12 and 13–16.
+- Mandatory age-group selection: 4–5, 6–8, 9–12 and 13–16 (4–5 is adult-assisted).
 - Configuration-driven subject/topic catalogue with age eligibility.
 - Learning preferences and layered, versioned prompt composition.
 - Subject/topic conversations with persisted messages and context.
 - Typed application DTOs for chat and quiz use cases.
 - Knowledge History: save, duplicate detection, browse/search, open and delete. Opening a record reads the database; it does not call the LLM.
-- Age-adaptive multiple-choice quizzes, hints and explanations.
+- Age-adaptive multiple-choice quizzes, hints, explanations and persisted quiz attempts.
+- English, Hindi and Kannada response-language preference, independent of subject.
+- Learner-private custom subjects/topics with both Explore once (temporary) and Add to My Subjects (saved).
+- Teach Me Back feedback within the existing learning session.
+- Mistake Notebook with manual Practise again / mark-practised flow and simple next-practice dates.
+- My Learning summary derived from recent quiz and mistake records; no analytics service or scheduler.
 - Provider-neutral LLM port and Groq adapter.
 - SQLAlchemy persistence; SQLite for local run and PostgreSQL/Supabase via `DATABASE_URL`.
 - Lightweight safety checks and safe provider error handling.
@@ -61,6 +66,17 @@ cp .env.example .env
 # Edit .env and set GROQ_API_KEY
 streamlit run app.py
 ```
+
+## Update an existing local SQLite database
+
+Back up your current `data/wonderbuddy.db` first. Activate the project virtual environment, then run:
+
+```powershell
+$env:PYTHONPATH = "$PWD\src"
+python scripts/upgrade_local_sqlite.py
+```
+
+For a database already managed by Alembic at revision `0001_initial`, run `python -m alembic upgrade head`. If an older database was created only by SQLAlchemy `create_all` and has no Alembic revision history, use the SQLite helper above rather than blindly running the initial Alembic migration. For PostgreSQL, confirm the database revision state before applying migrations.
 
 ## Run tests
 
