@@ -1,0 +1,1 @@
+Place your logo image here (PNG, JPG, JPEG, or WEBP). Then set branding.logo_image in config/wonderbuddy_ui.json to the exact filename, for example wonderbuddy_logo.png. Leave it empty to use branding.logo_emoji. Recommended: transparent PNG or WEBP, square or wide mark, roughly 256–512 px.

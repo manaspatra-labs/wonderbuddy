@@ -1,7 +1,11 @@
-class ConversationService:
-    def __init__(self, repositories):
-        self.repositories = repositories
+from wonderbuddy.observability import observe_operation
 
+class ConversationService:
+    def __init__(self, repositories, observability=None):
+        self.repositories = repositories
+        self.observability = observability
+
+    @observe_operation("wonderbuddy.conversation.create")
     def create(self, owner_id, age_id, subject, topic, preferences):
         title = f"{topic['name']} — {subject['name']}"
         return self.repositories.create_conversation(

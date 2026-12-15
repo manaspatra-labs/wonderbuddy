@@ -4,11 +4,14 @@ from wonderbuddy.application.dto.chat import ChatRequest, ChatResponse
 from wonderbuddy.domain.models.entities import ChatTurn
 from wonderbuddy.domain.rules.age_rules import get_age_profile
 from wonderbuddy.safety.guards import validate_input, validate_output
+from wonderbuddy.observability import observe_operation
 
 class ChatService:
-    def __init__(self, llm, repositories):
+    def __init__(self, llm, repositories, observability=None):
         self.llm, self.repositories = llm, repositories
+        self.observability = observability
 
+    @observe_operation("wonderbuddy.chat.reply")
     def reply(self, request: ChatRequest) -> ChatResponse:
         validate_input(request.question, request.age_id)
         self.repositories.get_conversation(request.conversation_id, request.owner_id)

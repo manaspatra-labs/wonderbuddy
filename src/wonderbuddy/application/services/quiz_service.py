@@ -5,11 +5,14 @@ from wonderbuddy.application.dto.quiz import QuizRequest, QuizResponse
 from wonderbuddy.domain.models.entities import Quiz, QuizQuestion
 from wonderbuddy.domain.rules.age_rules import get_age_profile
 from wonderbuddy.safety.guards import validate_output
+from wonderbuddy.observability import observe_operation
 
 class QuizService:
-    def __init__(self, llm):
+    def __init__(self, llm, observability=None):
         self.llm = llm
+        self.observability = observability
 
+    @observe_operation("wonderbuddy.quiz.create")
     def create_quiz(self, request: QuizRequest) -> QuizResponse:
         profile = get_age_profile(request.age_id)
         minimum, maximum = (1, 5) if request.age_id == "4-5" else (3, 8)

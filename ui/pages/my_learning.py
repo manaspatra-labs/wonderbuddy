@@ -6,16 +6,18 @@ from wonderbuddy.ui.components.common import OWNER_ID, require_age
 def render(container):
     st.subheader("My Learning")
     if not require_age(): return
-    mistakes = container.repositories.list_mistakes(OWNER_ID)
-    attempts = container.repositories.list_quiz_attempts(OWNER_ID)
-    recent_conversations = container.repositories.list_conversations(OWNER_ID)
-    st.caption("Your saved practice items and recent learning activity. Opening records does not call the AI.")
+    age_id = st.session_state["age_id"]
+    # Every section and metric is scoped to the currently selected age group.
+    mistakes = container.repositories.list_mistakes(OWNER_ID, age_group=age_id)
+    attempts = container.repositories.list_quiz_attempts(OWNER_ID, age_group=age_id)
+    recent_conversations = container.repositories.list_conversations(OWNER_ID, age_group=age_id)
+    st.caption(f"Showing learning activity for age group {age_id}. Opening records does not call the AI.")
     c1,c2,c3 = st.columns(3)
     c1.metric("Recent topics", len(recent_conversations)); c2.metric("Quiz attempts", len(attempts)); c3.metric("Mistakes practised", sum(m.status == "practised" for m in mistakes))
     st.markdown("### Recently explored topics")
     if recent_conversations:
         for conversation in recent_conversations[:5]:
-            st.write(f"**{conversation.topic_name}** · {conversation.subject_name} · age {conversation.age_group}")
+            st.write(f"**{conversation.topic_name}** · {conversation.subject_name}")
     else: st.caption("Your explored topics will appear here.")
     st.markdown("### Mistake Notebook")
     if not mistakes: st.info("No saved practice items yet. Save a tricky question from a quiz or add one below.")

@@ -4,20 +4,14 @@ from wonderbuddy.config.catalogue import eligible_catalogue
 from wonderbuddy.application.dto.chat import ChatRequest
 from wonderbuddy.domain.exceptions import ProviderError, ProviderNotConfiguredError, SafetyBlockedError
 from wonderbuddy.ui.components.common import OWNER_ID, current_preferences, require_age, require_llm
+from wonderbuddy.ui.pages.subject_selection import build_subject_options, valid_topic_name
 
 def render(container):
     if not require_age(): return
     catalogue = eligible_catalogue(st.session_state.age_id)
     custom_rows = container.repositories.list_custom_subjects(OWNER_ID, st.session_state.age_id)
-    custom_subjects = {}
-    for row in custom_rows:
-        custom_subjects.setdefault(row.name, []).append({"id": row.id, "name": row.topic_name, "description": row.description, "age_groups": [st.session_state.age_id]})
     temporary = st.session_state.get("explore_once_subject")
-    if temporary and temporary.get("age_id") == st.session_state.age_id:
-        custom_subjects.setdefault(temporary["name"], []).append({"id": "temporary-topic", "name": temporary["topic"], "description": temporary["description"], "age_groups": [st.session_state.age_id]})
-    subject_names = {s["name"]: s for s in catalogue}
-    for name, topics in custom_subjects.items():
-        subject_names.setdefault(name, {"id": f"custom-{name.lower().replace(' ', '-')}", "name": name, "description": "Your saved subject", "emoji": "✨", "topics": topics})
+    subject_names = build_subject_options(catalogue, custom_rows, temporary, st.session_state.age_id)
     with st.expander("＋ Create your own subject or topic"):
         with st.form("custom_subject_form"):
             custom_name = st.text_input("Subject name", max_chars=80)
@@ -36,10 +30,21 @@ def render(container):
                     _, created = container.repositories.add_custom_subject(OWNER_ID, st.session_state.age_id,
                         custom_name.strip(), custom_topic.strip(), description)
                     st.success("Added to My Subjects." if created else "That subject and topic are already saved.")
+                # Select the just-created topic before rerunning, so Start a new conversation
+                # uses the learner's new topic instead of the first/default catalogue topic.
+                st.session_state["learn_subject_name"] = custom_name.strip()
+                st.session_state["learn_topic_name"] = custom_topic.strip()
                 st.rerun()
-    subject = subject_names[st.selectbox("Choose a subject", list(subject_names))]
+    subject_options = list(subject_names)
+    if st.session_state.get("learn_subject_name") not in subject_options:
+        st.session_state["learn_subject_name"] = subject_options[0]
+    selected_subject_name = st.selectbox("Choose a subject", subject_options, key="learn_subject_name")
+    subject = subject_names[selected_subject_name]
     topic_names = {t["name"]: t for t in subject["topics"]}
-    topic = topic_names[st.selectbox("Choose a topic", list(topic_names))]
+    selected_topic = valid_topic_name(subject, st.session_state.get("learn_topic_name"))
+    if st.session_state.get("learn_topic_name") != selected_topic:
+        st.session_state["learn_topic_name"] = selected_topic
+    topic = topic_names[st.selectbox("Choose a topic", list(topic_names), key="learn_topic_name")]
     st.caption(topic["description"])
     with st.expander("Suggested questions"):
         for suggestion in topic.get("suggestions", []): st.write(f"• {suggestion}")

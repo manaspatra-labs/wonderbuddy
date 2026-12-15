@@ -1,0 +1,25 @@
+{
+  "branding": {
+    "app_name": "WonderBuddy",
+    "hero_tagline": "Discover something wonderful today. Ask questions, explore ideas and learn at your own pace.",
+    "welcome_eyebrow": "YOUR PERSONAL LEARNING COMPANION",
+    "welcome_title": "Welcome to WonderBuddy",
+    "welcome_subtitle": "Learn · Explore · Practise · Grow",
+    "footer_text": "WonderBuddy · A personal learning companion for curious minds.",
+    "logo_image": "",
+    "logo_emoji": "🌟"
+  },
+  "age_group_images": {
+    "4-5": "age_4_5.webp",
+    "6-8": "age_6_8.webp",
+    "9-12": "age_9_12.webp",
+    "13-16": "age_13_16.webp"
+  },
+  "theme": {
+    "ink": "#172b4d",
+    "muted": "#5b6b82",
+    "primary": "#315fbd",
+    "border": "#e4eaf2",
+    "surface": "#f6f8fc"
+  }
+}

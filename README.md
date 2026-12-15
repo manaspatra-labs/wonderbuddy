@@ -134,3 +134,8 @@ wonderbuddy/
 ├── requirements.txt
 └── README.md
 ```
+
+
+## UI configuration
+
+See [CONFIGURATION_GUIDE.md](CONFIGURATION_GUIDE.md) to change age-group images, branding text, and theme colours through `config/wonderbuddy_ui.json` without editing Python.
